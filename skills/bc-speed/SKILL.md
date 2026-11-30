@@ -34,7 +34,15 @@ BC tarda en cargar páginas (3-15 s), registrar (5-15 s) y ejecutar informes/pro
 ## 4. Verificar por API, no por pantalla
 - Movimientos y registrados por API (inventario y tabla origen: `bc-ui-testing/references/apis-estandar.md` y `apis-tablas.md`): segundos, sin capturas, sin riesgo de lectura obsoleta.
 - Tomar la **base antes de actuar** (último nº de movimiento de contabilidad, producto, valor) y después filtrar `entryNumber gt <base>`: se ve exactamente lo que generó la prueba y nada más.
-- Las queries de `microsoft/analytics` NO admiten `$orderby` (501): filtrar por fecha o por nº.
+- Las queries de `microsoft/analytics` NO admiten `$orderby` (501): filtrar por fecha o por nº. Lo mismo pasa con cualquier `QueryType = API` propia: solo funciona el orden ascendente por la clave.
+- **Desplegar una PTE por la Automation API en vez de por la 2507** (comprobado el 30/11/2026, con unos 2 min por versión y sin navegador). Con `bc-api.ps1` (client credentials):
+  1. POST `microsoft/automation/v2.0/companies(<id>)/extensionUpload` con `{"schedule":"Current version","schemaSyncMode":"Add"}`.
+  2. PATCH `.../extensionUpload(<systemId>)/extensionContent`, con `If-Match: *` y el .app como `application/octet-stream`.
+  3. POST `.../Microsoft.NAV.upload`.
+  4. Sondear `extensionDeploymentStatus` hasta `Completed`.
+  5. Despublicar la versión anterior: `extensions(<packageId>)/Microsoft.NAV.unpublish`.
+  
+  Si se filtra `extensions` con `$filter`, da 501: filtrar en local. Microsoft retira este camino en la v30 (Admin Center API).
 - Interfaz solo para lo que no tiene API (movs. A/F, banco, Cartera, servicio, registro C/G, mensajes de error) o para comprobar lo que ve el usuario.
 
 ## 5. Descubrir antes de actuar (evita el ensayo y error)

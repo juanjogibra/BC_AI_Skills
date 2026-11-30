@@ -111,6 +111,13 @@ Revisarlos al leer el código (antes de ejecutar nada): detectarlos leyendo cues
   - los recortan los filtros de fecha de *Power BI Connector Setup* (página 36951).
   
   Antes de proponer una API propia, contrastar los campos de su entidad en Learn (`api-analytics/resources/dynamics_<entidad>`).
+- **El inventario debe juntar las dos tablas de servicios web.** Leer solo `Tenant Web Service` omite los de sistema ("Todos los suscriptores" en la 810), y entre ellos hay páginas de Microsoft como la 42 SalesOrder. La tabla `Web Service` no se lee desde Cloud: usar `Web Service Management.LoadRecords(TempWebServiceAggregate)` (System.Integration), que lo junta con permisos indirectos, igual que la 810. Comprobado en BC 29.1 el 30/11/2026: sin esto salían 65 de 82. **Prueba clave: comparar el recuento con la 810.**
+- **API queries (`QueryType = API`), comprobado en BC 29.1 el 30/11/2026:**
+  - los enums salen y se filtran como texto (`eq 'Initial Entry'`). `_x0020_` da 400;
+  - `$orderby` da 501, salvo el ascendente por la clave;
+  - `$filter`, `$select`, `$top`, `$skip` y `$count` funcionan.
+  
+  Verificación barata: recuentos y sumas frente a la API v2.0 estándar, y el saldo de cliente (`customerFinancialDetail.balance`) frente a la suma de los detallados.
 
 ## E. Pasar un RDLC a Word (comprobar ANTES de diseñar o probar; validado 25/11/2026)
 Word no agrupa, no ordena, no calcula ni ejecuta código: pinta el dataset en el orden en que AL lo emite. Grep en el .rdl: `<Group Name` con `<GroupExpression>` distinto de la clave del dataitem, `<SortExpression>`, `<PageBreak>` por grupo, `Code.` (p. ej. `SetData/GetData` para la cabecera), `IIf(`/`Sum(`/`First(`, `User!`, `<Format>` con `;''`. Si aparece alguno, el Word NO sale igual con el mismo dataset: hay que hacer un report nuevo.
@@ -167,3 +174,9 @@ Word no agrupa, no ordena, no calcula ni ejecuta código: pinta el dataset en el
 - `Email.GetSentEmailsForRecord` aplica la política de vista de correos del usuario actual: con "Solo mis correos" no ve lo que enviaron otros. Y su copia temporal no conserva `SystemCreatedAt`, y `"Date Time Sent"` es interno: leer `Sent Email` real por `Id`.
 - **Marca de "ya salió algún correo" que se pierde con el rollback**: si se guarda en una variable local o en un registro, un error posterior dentro del envío estándar (p. ej. el 2º informe adjunto de la misma selección) la borra y el reintento duplica el 1º correo. Guardarla en la instancia de un codeunit (variable global, instancia viva fuera del Codeunit.Run) y leerla tras el fallo. Probar con un cliente con 2 informes adjuntos para el mismo uso, con el 2º provocando error.
 - **Estado de sesión (SingleInstance) armado antes de un registro**: se queda colgado si el registro falla o se cancela, y afecta al siguiente registro normal del mismo documento. Patrón: armar justo antes de Sales-Post (`OnCodeOnBeforePostSalesHeader`), consumir una sola vez en `Sales-Post.OnBeforePostSalesDoc` y desarmar en `Sales-Post (Yes/No).OnBeforeConfirmSalesPost` cuando PostAndSend = false. Registrar y enviar manda también el albarán si el usuario acepta.
+
+## H. Comprobar rangos de objetos libres en una licencia OnPrem (Permission Report Detailed.txt; 30/11/2026)
+- Secciones clave: **Custom Area Objects** (comprados vs. asignados por tipo → capacidad libre) y **Object Assignment** (rangos asignados). Pero revisar también **Module Objects and Permissions** (≈46.000 líneas, incluye IDs sueltos de "Essentials Objects (hidden)" en 50000-99999) y **Limited Usage Ranges**.
+- El fichero está en cp1252 con separadores no UTF-8: en Grep/ripgrep una clase como `[^0-9]` o `\b` NO casa esos bytes y da "No matches" falsos. Usar `(?-u)` al inicio del patrón y validar siempre con un rango que se sabe que existe.
+- Buscar solapes de rango (From ≤ fin pedido y To ≥ inicio pedido), no solo el número literal. Las líneas "MS AL Only Development 50000-99999 --MD-" son genéricas de desarrollo, no asignación.
+- Libre ≠ usable: OnPrem, cada Table/Page/Report/Codeunit/XMLport/Query de una extensión debe estar en un rango asignado; si la capacidad libre del tipo no llega, hay que comprar o liberar objetos.
