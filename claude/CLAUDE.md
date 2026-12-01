@@ -28,6 +28,15 @@ En cualquier tarea relacionada con Business Central / AL (programación, extensi
 3. **Al generar un .app nuevo, borrar los .app de versiones anteriores** de la carpeta del proyecto, salvo el que esté usando en ese momento una prueba en curso; ese se borra cuando termine.
 4. **Permissionset con el formato del comando "AL: Generate permission set as AL object containing current extension objects"**: `using` del namespace de la extensión, `Permissions =` en la línea siguiente al `Caption` (sin línea en blanco), cada objeto en su línea sangrada 8 espacios, e incluyendo **todos** los objetos de la extensión (también los codeunits de instalación y actualización). Al añadir o quitar objetos, mantener ese formato.
 
+## Requisitos reutilizables → valorar extensión genérica nueva (directriz del usuario, 30/11/2026, todos los proyectos y clientes)
+Al analizar, valorar o diseñar cualquier requisito de BC, si es fácil de encapsular y es algo que otros clientes probablemente nos pedirían, lo señalo y estudio hacerlo en una **extensión nueva genérica** (sin dependencias ni datos del cliente, configurable, prefijo `ABP` + prefijo propio) en vez de en la extensión del cliente. En la valoración doy ambas opciones con su diferencia de horas. Si es muy específico del cliente, va a su extensión.
+
+## Formato de las valoraciones (directriz del usuario, 30/11/2026, todos los proyectos y clientes)
+Las pruebas y el despliegue **nunca van como líneas aparte**: se prorratean dentro de las horas de cada punto funcional de la valoración (cada punto ya incluye su parte de pruebas y despliegue). Las tablas de horas solo muestran puntos funcionales.
+**Escala de referencia del equipo** (calibrar siempre contra ella, sin desglosar en microtareas): tabla + página sin apenas lógica = **2 h**; eso más un proceso simple que se enganche a ello = **4 h** en total; informe desde cero o desarrollo complejo = **8 h**; y así sucesivamente, doblando (16 h, ...). Retoques pequeños (un campo más en un informe o página existente) = **2 h** como mínimo.
+**Nunca horas impares** (ni decimales): cada punto se redondea siempre **al alza** al número par siguiente (1 → 2, 3 → 4, 5 → 6). Si varios retoques pequeños van en el mismo objeto, se agrupan en un solo punto en lugar de redondear cada uno.
+**No infravalorar los "retoques"**: un campo es retoque (2 h) solo si es un valor directo que ya existe. Si hay que calcularlo o buscarlo (aunque sea con una función estándar), añadirlo al layout y probarlo con varios casos, es un proceso simple → **4 h** (ej.: fecha de caducidad del lote + Descripción 2 en un certificado = 4 h).
+
 ## Herramientas del equipo
 - Si una herramienta que falta (Python, LibreOffice, Poppler, etc.) ahorra tiempo o tokens, se instala con `winget ... --scope user` en lugar de repetir rodeos. Python 3.12 está instalado en `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` (25/11/2026).
 
