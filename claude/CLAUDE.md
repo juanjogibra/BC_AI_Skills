@@ -28,6 +28,18 @@ En cualquier tarea relacionada con Business Central / AL (programación, extensi
 3. **Al generar un .app nuevo, borrar los .app de versiones anteriores** de la carpeta del proyecto, salvo el que esté usando en ese momento una prueba en curso; ese se borra cuando termine.
 4. **Permissionset con el formato del comando "AL: Generate permission set as AL object containing current extension objects"**: `using` del namespace de la extensión, `Permissions =` en la línea siguiente al `Caption` (sin línea en blanco), cada objeto en su línea sangrada 8 espacios, e incluyendo **todos** los objetos de la extensión (también los codeunits de instalación y actualización). Al añadir o quitar objetos, mantener ese formato.
 
+## Símbolos alineados con el entorno (directriz del usuario, 03/12/2026, todos los proyectos y clientes)
+Antes de desarrollar o compilar un .app para desplegar, compruebo que los símbolos de `.alpackages` (Base/System Application, System y dependencias de terceros) corresponden a la versión del entorno de destino. Si no coinciden, los igualo con un **Download Symbols** contra ese entorno (`al_downloadsymbols` con `force=true`, o "AL: Download Symbols" con el launch.json apuntando al entorno), **borro siempre de `.alpackages` los símbolos de versiones anteriores al descargar los nuevos** (que no queden dos versiones del mismo paquete) y recompilo; aviso si no es posible. Si hay varios entornos de destino con versiones distintas, compilo contra el de menor versión.
+
+## Procedimiento fijo para generar y subir un .app (directriz del usuario, 03/12/2026, todos los proyectos y clientes; siempre salvo indicación contraria)
+1. Poner en `app.json` la `version` que indique el usuario (es el campo `version` de la extensión, no `application` ni `platform`; no tocar esos sin que lo pida).
+2. Compilar.
+3. Download Symbols contra el entorno, borrando de `.alpackages` los símbolos de versiones anteriores.
+4. Regenerar el permissionset (todos los objetos, formato del comando de AL) y las traducciones XLIFF.
+5. Volver a compilar.
+6. Borrar de la carpeta del proyecto el .app de la versión anterior.
+7. Commit y push.
+
 ## Requisitos reutilizables → valorar extensión genérica nueva (directriz del usuario, 30/11/2026, todos los proyectos y clientes)
 Al analizar, valorar o diseñar cualquier requisito de BC, si es fácil de encapsular y es algo que otros clientes probablemente nos pedirían, lo señalo y estudio hacerlo en una **extensión nueva genérica** (sin dependencias ni datos del cliente, configurable, prefijo `ABP` + prefijo propio) en vez de en la extensión del cliente. En la valoración doy ambas opciones con su diferencia de horas. Si es muy específico del cliente, va a su extensión.
 
