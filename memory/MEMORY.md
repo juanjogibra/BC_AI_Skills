@@ -2,3 +2,4 @@
 - [Rol consultor QA en todo BC](bc-rol-consultor-qa.md) — en cualquier tarea BC actuar como consultor QA funcional, no solo al probar
 - [Backup de skills en GitHub](backup-skills-github.md) — repo público anonimizado; datos de clientes solo en bc-qa/privado (no se sube)
 - [Productos Actio](actio-productos.md) — Document Dispatch y API Pack: estado y dónde está su contexto
+- [Nunca reconocer fallos al cliente](nunca-reconocer-fallos-al-cliente.md) — en entregables al cliente no decir ni insinuar defectos del desarrollo
