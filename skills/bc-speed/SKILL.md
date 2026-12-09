@@ -52,6 +52,8 @@ BC tarda en cargar páginas (3-15 s), registrar (5-15 s) y ejecutar informes/pro
 - Fragmentos probados (`bc-ui-testing/references/snippets.md`) antes de improvisar.
 - **Estado de un botón antes de pulsarlo**: `aria-disabled` + `title` dicen si está deshabilitado y por qué; `aria-haspopup` indica un grupo de menú. Evita esperas de 30 s y da el motivo sin ejecutar (comprobado 18/11/2026: "Revertir mov..." deshabilitado en un asiento ya revertido).
 - **Predecir y no ejecutar**: si el resultado de un caso desfavorable se deduce leyendo (cantidades a 0, botón deshabilitado, configuración), anotarlo como demostrado sin ejecutarlo.
+- **Localizar la fila de una rejilla por una columna que seguro está visible** (comprobado 09/12/2026): la personalización del usuario puede ocultar columnas estándar (p. ej. "Nº producto" en la 392). Si el selector de fila falla en silencio, los valores se escriben en la fila equivocada. Comprobar que la fila se ha encontrado antes de escribir y volcar la rejilla al final de cada paso.
+- **Layout añadido por una reportextension**: lanzarlo directamente desde 9660 "Diseños de informe" → Ejecutar informe; la acción "Imprimir..." de la página usa el layout predeterminado (comprobado 09/12/2026, 722). Para descargar el PDF por CDP, activar antes `Browser.setDownloadBehavior`, y leerlo con `pdftotext -raw` (`-layout` desalinea columnas).
 - Comprobar precondiciones de datos y configuración por API o lectura antes de montar el caso (stock en el almacén, empleado de almacén, series, fechas permitidas).
 
 ## 6. Mínimo de tokens
