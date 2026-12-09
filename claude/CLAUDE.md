@@ -40,6 +40,9 @@ Antes de desarrollar o compilar un .app para desplegar, compruebo que los símbo
 6. Borrar de la carpeta del proyecto el .app de la versión anterior.
 7. Commit y push.
 
+## Publicar por PTE: anular siempre la publicación de la versión anterior (directriz del usuario, 09/12/2026, todos los proyectos, clientes y usuarios)
+Cada vez que se publica una extensión por PTE (interfaz 2507, Actio BC Deployer o cualquier otra vía), en cuanto la versión nueva queda **instalada** se anula la publicación de la versión anterior (2500 en vista Lista → la versión vieja, no instalada → Anular publicación), de modo que solo quede publicada la versión instalada. Se comprueba al final en la 2500. Si la versión nueva no llega a instalarse, la anterior no se toca.
+
 ## Requisitos reutilizables → valorar extensión genérica nueva (directriz del usuario, 30/11/2026, todos los proyectos y clientes)
 Al analizar, valorar o diseñar cualquier requisito de BC, si es fácil de encapsular y es algo que otros clientes probablemente nos pedirían, lo señalo y estudio hacerlo en una **extensión nueva genérica** (sin dependencias ni datos del cliente, configurable, prefijo `ABP` + prefijo propio) en vez de en la extensión del cliente. En la valoración doy ambas opciones con su diferencia de horas. Si es muy específico del cliente, va a su extensión.
 
