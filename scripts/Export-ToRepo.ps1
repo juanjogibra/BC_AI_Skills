@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Copia las skills propias, CLAUDE.md global, la memoria y el script del navegador desde este PC al repositorio,
   ANONIMIZANDO (rutas de usuario y GUIDs de tenant) y EXCLUYENDO datos de clientes.
@@ -48,7 +48,7 @@ foreach ($d in 'skills', 'claude', 'memory', 'bc-browser', 'agents') {
 
 # 1. Skills propias
 $skillsDir = Join-Path $ClaudeDir 'skills'
-Get-ChildItem $skillsDir -Directory | Where-Object { $_.Name -ne 'synced' } | ForEach-Object {
+Get-ChildItem $skillsDir -Directory | Where-Object { $_.Name -notin 'synced', '.trash' } | ForEach-Object {
     $skill = $_
     Get-ChildItem $skill.FullName -Recurse -File | ForEach-Object {
         $rel = $_.FullName.Substring($skill.FullName.Length + 1)
@@ -79,7 +79,7 @@ if (Test-Path $launcher) { Export-File $launcher (Join-Path $repo 'bc-browser\en
 
 # 5. Control de restos sensibles
 $userName = $env:USERNAME
-$hits = Get-ChildItem (Join-Path $repo '*') -Recurse -File -Include *.md, *.ps1, *.json, *.txt |
+$hits = Get-ChildItem (Join-Path $repo '*') -Recurse -File -Include *.md, *.ps1, *.json, *.txt, *.js, *.mjs |
     Where-Object { $_.FullName -notlike "*\scripts\*" } |
     Select-String -Pattern ([regex]::Escape($userName)), $guid, '~1\\'
 if ($hits) {
