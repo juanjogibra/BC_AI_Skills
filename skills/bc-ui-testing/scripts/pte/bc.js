@@ -62,14 +62,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const f = frame();
     return f ? await f.evaluate(() => document.body.innerText).catch(() => '') : '';
   }
-  // Espera a que la página de BC tenga su cuadrícula con filas (lista en ~4 s). No esperar por el título:
+  // Espera a que la cuadrícula de BC tenga filas de DATOS con texto (lista en ~4-8 s). No esperar por el título:
   // un título mal escrito (p. ej. 'Gestión' en vez de 'Administración de extensiones') agota el timeout entero.
-  async function waitGrid(minRows = 2, ms = 30000) {
+  // Ojo: BC pinta primero cabecera + una fila vacía y los datos llegan segundos después: contar solo filas con texto.
+  async function waitGrid(minDataRows = 1, ms = 25000) {
     const t0 = Date.now();
     while (Date.now() - t0 < ms) {
       const f = frame();
-      const n = f ? await f.evaluate(() => document.querySelectorAll('[role=row]').length).catch(() => 0) : 0;
-      if (n >= minRows) return true;
+      const n = f ? await f.evaluate(() => [...document.querySelectorAll('[role=row]')].slice(1)
+        .filter(r => r.innerText.trim()).length).catch(() => 0) : 0;
+      if (n >= minDataRows) return true;
       await sleep(250);
     }
     return false;
