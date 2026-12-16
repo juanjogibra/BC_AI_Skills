@@ -76,6 +76,8 @@ BC tarda en cargar páginas (3-15 s), registrar (5-15 s) y ejecutar informes/pro
 
 - Commits del backup: escribir el mensaje en un fichero desde Bash (heredoc) y `git commit -F <fichero>`. En PowerShell 5.1 un mensaje con comillas dobles se parte en varios argumentos y el commit falla.
 
+- **Compilación AL tras un `git pull`** (16/12/2026): `al_compile` del MCP puede usar una foto antigua del proyecto y dar errores AL0185/AL0132 de objetos que sí están en disco, porque llegaron con commits recientes. No hay que perseguirlos: `al_build` con `outputPath` en el scratchpad lee los ficheros del disco y da el resultado real, sin tocar el .app del proyecto.
+
 ## 8. Medir y mejorar
 - Si una rutina tarda notablemente, medirla (`Stopwatch`, `time`) y buscar la causa: espera fija, ida y vuelta innecesaria, lectura de más, falta de filtro.
 - Anotar aquí cada mejora comprobada (qué, cuánto ahorra, fecha). Corregir lo que resulte falso.
