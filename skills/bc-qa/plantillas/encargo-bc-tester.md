@@ -14,6 +14,7 @@ Rellenar entero antes de delegar. Lo que no se sepa, decirlo ("buscar un product
 ## Datos
 - Producto / cliente / proveedor / almacén: <códigos> (o cómo crearlos: prefijo `QA-`)
 - Preflight: `L.preflight({item:'…', customer:'…', vendor:'…', location:'…'})` — solo las fichas que use el circuito
+- Preflight de productos: además de «Bloqueado», leer **«Ventas bloqueadas» / «Compras bloqueadas»** (la plantilla de producto puede dejarlas activas) y el **stock por lote** que se va a usar (no fiarse del stock anotado en la ficha del cliente: cambia entre sesiones)
 - Preparación permitida: <p. ej. ajuste positivo de stock, cambiar Reserva a Opcional>
 
 ## Casos

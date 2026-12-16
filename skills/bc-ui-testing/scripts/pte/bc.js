@@ -19,7 +19,30 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   const browser = await chromium.connectOverCDP('http://127.0.0.1:' + (process.env.BC_PORT || '9222'));
   const ctx0 = browser.contexts()[0];
-  const page = ctx0.pages().find(p => /businesscentral|microsoftonline/.test(p.url())) || ctx0.pages()[0];
+  // BC_NEWWINDOW=1: cada proceso trabaja en su propia ventana (permite lanzar varios entornos a la vez
+  // sin pisarse la pestaña) y la cierra al terminar. Ventana, no pestaña: una pestaña en segundo plano
+  // queda 'hidden' y los clics se cuelgan; las ventanas se pintan gracias a --disable-backgrounding-occluded-windows.
+  let page, ownPage = false;
+  if (process.env.BC_NEWWINDOW) {
+    const cdp = await browser.newBrowserCDPSession();
+    const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank', newWindow: true });
+    // Localizar MI ventana por targetId (con varios procesos a la vez, el evento 'page' trae también las ajenas)
+    for (let i = 0; i < 80 && !page; i++) {
+      for (const p of ctx0.pages()) {
+        try {
+          const s = await ctx0.newCDPSession(p);
+          const { targetInfo } = await s.send('Target.getTargetInfo');
+          await s.detach();
+          if (targetInfo.targetId === targetId) { page = p; break; }
+        } catch (e) {}
+      }
+      if (!page) await sleep(250);
+    }
+    if (!page) { console.log('ERROR: no encuentro la ventana nueva'); process.exit(1); }
+    ownPage = true;
+  } else {
+    page = ctx0.pages().find(p => /businesscentral|microsoftonline/.test(p.url())) || ctx0.pages()[0];
+  }
   const frame = () => page.frames().find(f => f !== page.mainFrame() && /businesscentral/.test(f.url()));
   async function go(url) {
     await page.evaluate(() => { window.onbeforeunload = null; }).catch(() => {});
@@ -39,12 +62,25 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const f = frame();
     return f ? await f.evaluate(() => document.body.innerText).catch(() => '') : '';
   }
-  const ctx = { page, frame, go, waitFrameText, sleep, BASE, TENANT };
+  // Espera a que la página de BC tenga su cuadrícula con filas (lista en ~4 s). No esperar por el título:
+  // un título mal escrito (p. ej. 'Gestión' en vez de 'Administración de extensiones') agota el timeout entero.
+  async function waitGrid(minRows = 2, ms = 30000) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) {
+      const f = frame();
+      const n = f ? await f.evaluate(() => document.querySelectorAll('[role=row]').length).catch(() => 0) : 0;
+      if (n >= minRows) return true;
+      await sleep(250);
+    }
+    return false;
+  }
+  const ctx = { page, frame, go, waitFrameText, waitGrid, sleep, BASE, TENANT };
   const task = require(path.resolve(process.argv[2]));
   try {
     const r = await task(ctx, process.argv.slice(3));
     if (r !== undefined) console.log(typeof r === 'string' ? r : JSON.stringify(r, null, 1));
   } catch (e) { console.log('ERROR: ' + e.message); }
+  if (ownPage) await page.close().catch(() => {});
   process.exit(0); // no cerrar el navegador: solo se desconecta CDP al salir
 })();
 

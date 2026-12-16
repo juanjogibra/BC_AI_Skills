@@ -26,9 +26,14 @@ module.exports = async (ctx, [env, name, ver, doIt]) => {
     await f.getByRole('menuitem', { name: 'Administrar' }).first().click();
     await sleep(800);
     await f.getByRole('menuitem', { name: /Anular publicación/ }).first().click();
-    await sleep(5000);
-    const after = await read2500(ctx, [env, name]);
-    return { msg: 'anulada', after: after.rows };
+    // Sondear hasta que la versión desaparezca (antes: 5 s fijos + relectura de 60 s)
+    let after = { rows: [] };
+    for (let i = 0; i < 10; i++) {
+      await sleep(1500);
+      after = await read2500(ctx, [env, name]);
+      if (!after.rows.some(r => r.includes('| ' + ver + ' |'))) return { msg: 'anulada', after: after.rows };
+    }
+    return { msg: 'SIGUE PUBLICADA tras 15 s: comprobar en la 2500', after: after.rows };
   }
   return { msg: 'sin filas' };
 };

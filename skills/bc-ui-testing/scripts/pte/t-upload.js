@@ -3,8 +3,7 @@ const fs = require('fs');
 module.exports = async ({ go, waitFrameText, frame, sleep, page, BASE }, [env, app]) => {
   if (!fs.existsSync(app)) return 'NO EXISTE ' + app;
   await go(`${BASE}/${env}?page=2507`);
-  await waitFrameText(/Carga e implementación|Upload and Deploy/, 60000);
-  await sleep(2000);
+  await waitFrameText(/Seleccionar archivo|Select \.app file/, 30000);
   let f = frame();
   const hide = f.getByRole('button', { name: 'Ocultar información sobre herramientas' });
   if (await hide.count()) await hide.first().click().catch(() => {});

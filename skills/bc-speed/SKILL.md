@@ -25,6 +25,8 @@ BC tarda en cargar páginas (3-15 s), registrar (5-15 s) y ejecutar informes/pro
 - **Esperar por el diálogo con nombre**, no por "hay algún diálogo": `getByRole('dialog', {name: /^Calcular plan/})` + sondeo hasta 20 s. Con el servidor lento, "hay diálogo" da falsos positivos (globos, avisos) y el paso siguiente falla a los 30 s.
 - **Servidor lento ("Guardando..." largo)**: no repetir la acción; sondear el resultado (título, campo). Repetir crea documentos duplicados.
 
+- **Caso real (16/12/2026): un script que espera un texto que nunca aparece cuesta su timeout entero cada vez.** Desplegar una extensión en 4 entornos llevó más de una hora en algo sin complejidad: la 2500 estaba lista en 4 s pero el script esperaba un título mal escrito y agotaba 60 s en cada consulta, una por entorno y en serie. Arreglo: esperar por el elemento útil (cuadrícula con filas) → 4 s; y entornos en paralelo con una ventana por proceso. **Si el usuario ve la pantalla quieta mientras el script «espera», el script está mal: medir y corregir en el momento, no achacarlo a BC.**
+
 ## 3. Agrupar: muchas cosas por llamada
 - **Librería cargada una vez** (`load.js` → `page.__qa`) y tareas de 200-1000 bytes con `qa-run.sh` (−95 % de tokens frente a mandar el script entero).
 - Un solo `run_code` para una secuencia completa: abrir, rellenar, notificaciones, registrar, leer resultado. Cada ida y vuelta con el modelo cuesta más que varios pasos dentro del script.
