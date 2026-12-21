@@ -45,6 +45,7 @@ BC tarda en cargar páginas (3-15 s), registrar (5-15 s) y ejecutar informes/pro
   5. Despublicar la versión anterior: `extensions(<packageId>)/Microsoft.NAV.unpublish`.
   
   Si se filtra `extensions` con `$filter`, da 501: filtrar en local. Microsoft retira este camino en la v30 (Admin Center API).
+  **Pasar de PTE a Dev sin navegador** (comprobado el 21/12/2026): POST `extensions(<packageId>)/Microsoft.NAV.uninstall` (204; conserva los datos), sondear `isInstalled=false`, luego `Microsoft.NAV.unpublish` (204), y publicar por Dev (`al_publish`). La app S2S con permisos de automatización basta; los datos de la extensión se mantienen porque el id de la app no cambia.
 - Interfaz solo para lo que no tiene API (movs. A/F, banco, Cartera, servicio, registro C/G, mensajes de error) o para comprobar lo que ve el usuario.
 
 ## 5. Descubrir antes de actuar (evita el ensayo y error)
