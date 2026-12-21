@@ -15,7 +15,7 @@
 | Configuración | Falta grupo contable, serie numérica, configuración IVA, almacén, código de seguimiento | Indicar qué configurar; no es defecto del desarrollo |
 | Datos | Ficha incompleta o bloqueada, stock insuficiente, lote inexistente | Corregir datos de prueba y repetir |
 | Estándar | El error viene de la Base App y se reproduce sin el desarrollo (o en otra empresa sin él) | Comportamiento estándar: documentar; si es bug, referenciarlo |
-| Personalización | Pila de llamadas pasa por objetos de la extensión (prefijo ABP u otro de terceros) | Defecto: objeto, línea y causa probable |
+| Personalización | Pila de llamadas pasa por objetos de la extensión (prefijo propio del partner u otro de terceros) | Defecto: objeto, línea y causa probable |
 | Entorno/permisos | Error de permisos, versión, licencia, extensión no instalada | Indicar requisito |
 
 5. Para un defecto de personalización: indicar objeto y procedimiento, causa probable y propuesta de corrección (si se va a corregir código AL, aplicar las skills BCQuality).

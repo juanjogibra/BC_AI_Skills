@@ -1,6 +1,6 @@
-<#
+﻿<#
 .SYNOPSIS
-  Restaura en este PC las skills, CLAUDE.md global, la memoria y el script del navegador desde el repositorio,
+  Restaura en este PC las skills, el subagente de pruebas y el script del navegador desde el repositorio (CLAUDE.md y memoria solo si existen),
   sustituyendo los marcadores por los valores de este usuario.
 .DESCRIPTION
   - {{USERPROFILE}} / {{USERPROFILE_FWD}} / {{MEMORY_SLUG}} -> rutas del usuario actual.
@@ -74,11 +74,7 @@ if (Test-Path $src) {
     Restore-File $src (Join-Path $BrowserDir 'start-bc-browser.ps1')
     New-Item -ItemType Directory -Force -Path (Join-Path $BrowserDir 'playwright-output') | Out-Null
 }
-$src = Join-Path $repo 'bc-browser\en-vivo-launcher.mjs'
-if (Test-Path $src) {
-    Restore-File $src (Join-Path $BrowserDir 'en-vivo-launcher.mjs')
-    Write-Host 'bc-en-vivo: para activarlo en ámbito de usuario, añadir mcpServers.bc-en-vivo en ~/.claude.json (ver skill bc-ui-testing) y crear bc-browser\en-vivo-workspace\.vscode\launch.json.'
-}
+
 
 if (-not $TenantId) { Write-Host 'AVISO: sin -TenantId; quedan marcadores {{BC_TENANT_ID}} por sustituir.' }
 Write-Host 'Restauracion completada. Siguientes pasos: ver README.md (plugin BCQuality y MCP de Playwright).'

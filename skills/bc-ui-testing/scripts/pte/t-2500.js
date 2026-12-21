@@ -1,6 +1,6 @@
 // args: <entorno> [filtroNombre]  -> 2500 en vista Lista con versión, instalada y publicada como
 module.exports = async ({ go, waitGrid, frame, sleep, page, BASE }, [env, name]) => {
-  const flt = encodeURIComponent(`'Name' IS '${name || 'Actio*|*Test*|*Mock*|Library*|Quality*|Any'}'`);
+  const flt = encodeURIComponent(`'Name' IS '${name || '*'}'`);
   await go(`${BASE}/${env}?page=2500&filter=${flt}`);
   await waitGrid();
   let f = frame();

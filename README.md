@@ -2,7 +2,7 @@
 
 Skills y configuración de Claude Code para trabajar en **Microsoft Dynamics 365 Business Central** con criterio de **consultor QA funcional**: análisis de impacto, diseño de pruebas, ejecución en el cliente web, verificación en movimientos, análisis de incidencias y aprendizaje continuo.
 
-> Repositorio público y **anonimizado**: las rutas de usuario y los IDs de tenant se guardan como marcadores (`{{USERPROFILE}}`, `{{BC_TENANT_ID}}`…). Los datos reales de clientes (`skills/*/privado/`) **no se suben nunca**.
+> Repositorio público, **genérico y anonimizado**: solo contiene lo que sirve a cualquier consultor de BC en cualquier empresa. Las rutas de usuario y los IDs de tenant se guardan como marcadores (`{{USERPROFILE}}`, `{{BC_TENANT_ID}}`…). No se suben nunca los datos de clientes (`skills/*/privado/`) ni lo propio de una empresa: convenciones de nombres y de traducción, herramientas internas, productos y forma de trabajar (`skills/*/empresa/`, instrucciones globales y memoria).
 
 ## Contenido
 
@@ -10,14 +10,14 @@ Skills y configuración de Claude Code para trabajar en **Microsoft Dynamics 365
 |---|---|
 | `skills/bc-qa` | Rol de consultor QA funcional de BC: impacto, matriz de casos, verificación en movimientos, defectos, informes y catálogo de patrones de problemas transversales |
 | `skills/bc-ui-testing` | Mecánica para manejar el cliente web de BC con el MCP de Playwright (URLs, controles, diálogos, registro, PTE) |
-| `claude/CLAUDE.md` | Instrucciones globales (idioma, BCQuality, convenciones AL con prefijo `ABP` y traducciones `ESP=`, rol QA, autoaprendizaje) |
-| `memory/` | Memoria persistente de Claude Code |
+| `agents/bc-tester.md` | Subagente que ejecuta las pruebas en la interfaz y devuelve un informe con evidencias |
 | `bc-browser/start-bc-browser.ps1` | Arranca Edge con depuración remota (puerto 9222) para que Claude lo controle y se vea en VS Code |
 | `config/playwright-mcp.json` | Configuración del servidor MCP de Playwright |
 | `scripts/` | Exportar desde el PC al repositorio y restaurar en un PC nuevo |
 
 ## Qué NO incluye
-- `skills/bc-qa/privado/`: fichas de clientes y diario de casos reales. Guárdalo aparte (p. ej. en OneDrive de empresa) si quieres conservarlo.
+- `skills/*/privado/`: fichas de clientes y diario de casos reales.
+- `skills/*/empresa/`, el `CLAUDE.md` global y la memoria: convenciones, herramientas y forma de trabajar de cada empresa. Cada equipo pone las suyas.
 - Skills de Anthropic (`~/.claude/skills/synced`): se sincronizan solas con la cuenta.
 - El plugin BCQuality: se instala desde su origen (ver abajo).
 
