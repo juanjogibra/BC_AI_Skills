@@ -9,7 +9,7 @@ Rellenar entero antes de delegar. Lo que no se sepa, decirlo ("buscar un product
 - URL base: `https://businesscentral.dynamics.com/<tenant>/<entorno>?company=<empresa>` (nunca Production)
 - Empresa (id para API): <guid>
 - Fecha de trabajo: <dd/mm/aaaa>
-- Sesión comprobada por el agente principal: sí/no
+- Sesión comprobada por el agente principal: sí/no — **con qué usuario** (correo del menú de cuenta en cada puerto), no solo que la página de BC cargue: un perfil de navegador nuevo puede entrar con la cuenta del administrador por inicio de sesión único
 
 ## Datos
 - Producto / cliente / proveedor / almacén: <códigos> (o cómo crearlos: prefijo `QA-`)
