@@ -369,3 +369,17 @@ Regex útiles para `browser_find`:
 - En el visor `&table=N`, **F3 + texto** filtra por cualquier columna (sirve cuando el desplazamiento virtual no llega a las filas buscadas). `table=5742` es la tabla de rutas de transferencia (la página 5742 es la lista de pedidos).
 - En 99000818 las acciones añadidas por extensiones pueden no estar en el DOM visible hasta pulsar `menuitem` "Mostrar el resto" y después "Acciones".
 - La sesión puede caducar a mitad de ronda (`frame()` indefinido, `undefined (reading 'locator')`): verificar y borrar cada documento en cuanto se crea, no todo al final.
+
+## Aprobador sin SUPER y cambio de permisos por script (23/12/2026)
+- Aprobar en un diario abierto desde «Abrir registro» (654): hay un «Aprobar» inerte de la lista de detrás; usar `getByRole('menuitem',{name:'Aprobar',exact:true}).filter({visible:true}).last()` dos veces (pestaña y acción).
+- D365 TEAM MEMBER es el conjunto estándar asignable que cubre aprobar (movs. aprobación, movs. notificación, pilas); D365 BASIC solo no basta. Las pilas del área de trabajo muestran «—» cuando faltan permisos de la tabla de pilas.
+- En listas editables modales (663), borrar filas es más fiable en la lista principal (clic en celda + «Eliminar») que en «Editar lista».
+- Un diálogo de error del área de trabajo (gráfico de flujo de caja) tapa las pilas: cerrarlo antes del drill-down.
+
+## Diario abierto desde la lista de secciones y aprobaciones 28.x (harness node, 23/12/2026)
+- Con dos libros del mismo tipo, abrir el diario desde la 262 (`'Journal Template Name' IS 'X'` → clic en la 1.ª celda → «Editar diario»). La lista queda detrás inerte: los botones repetidos (p. ej. «Registrar») se pulsan con `.filter({visible:true}).last()`, no `.first()`.
+- En BC 28 con una extensión de aprobaciones propia hay **dos** pestañas «Solicitar aprobación»: la primera es la nativa («Enviar solicitud **de** aprobación») y la segunda la de la extensión; distinguirlas por el texto del submenú o por el orden.
+- La 262 puede quedarse en **modo de análisis** (cuadrícula vacía, panel «Columnas»): pulsar `[aria-label="Salir del modo de análisis"]`.
+- Página 663: la casilla «Administrador aprobación» (columna lejana) no admite clic (agota la espera «stable»): con «Editar lista», foco en «Id. aprobador» y `Tab` hasta la casilla + `Espacio`.
+- Renombrar una sección pide «Es posible que con el cambio se actualicen...» (responder Sí); el error de validación de la extensión sale después, en la barra de la página, no como diálogo.
+
